@@ -1,0 +1,108 @@
+"""Default configuration — extracted from original hardcoded values."""
+
+from .types import (
+    EconomyConfig,
+    EvaluationConfig,
+    GameConfig,
+    InfoConfig,
+    PlayerConfig,
+    PoliticsConfig,
+    SimConfig,
+)
+
+DEFAULT = GameConfig(
+    economy=EconomyConfig(
+        role_energy_cost={"gather": 0.08, "guard": 0.05, "politick": 0.02, "doctor": 0.04},
+        spoilage_rates={"food": 0.02, "medicine": 0.03, "salvage": 0.01, "luxury": 0.04},
+        weapons_decay=0.005,
+        skill_xp_per_tick=0.02,
+        gather_food=0.5,
+        guard_salvage=0.15,
+        doctor_medicine=0.15,
+        politick_luxury=0.20,
+        hunger_rate=0.04,
+        energy_recovery=0.07,
+        health_regen=0.008,
+        full_portion=0.12,
+    ),
+    politics=PoliticsConfig(
+        faction_trust_threshold=0.35,
+        faction_min_size=3,
+        faction_strategy_interval=15,
+        coup_cooldown=50,
+        coup_prep_time=15,
+        election_interval=50,
+        policy_inertia_base=0.85,
+    ),
+    sim=SimConfig(
+        inertia=0.5,
+        action_threshold=0.06,
+        faction_check_interval=8,
+        interaction_interval=2,
+        coup_check_interval=10,
+        raid_base_interval=60,
+        raid_strength_base=1.5,
+    ),
+    evaluation=EvaluationConfig(
+        stakes={
+            "immediate": {
+                "individual_collective": 0.6,
+                "honesty_deception": 0.1,
+                "stability_neuroticism": 0.5,
+                "ambition": 0.1,
+                "openness_rigidity": 0.1,
+                "trust_radius": 0.3,
+            },
+            "social": {
+                "individual_collective": 0.3,
+                "honesty_deception": 0.7,
+                "stability_neuroticism": 0.4,
+                "ambition": 0.3,
+                "openness_rigidity": 0.5,
+                "trust_radius": 0.9,
+            },
+            "positional": {
+                "individual_collective": 0.7,
+                "honesty_deception": 0.1,
+                "stability_neuroticism": 0.5,
+                "ambition": 0.9,
+                "openness_rigidity": 0.3,
+                "trust_radius": 0.2,
+            },
+            "factional": {
+                "individual_collective": 0.6,
+                "honesty_deception": 0.4,
+                "stability_neuroticism": 0.5,
+                "ambition": 0.6,
+                "openness_rigidity": 0.7,
+                "trust_radius": 0.8,
+            },
+            "regime": {
+                "individual_collective": 0.8,
+                "honesty_deception": 0.5,
+                "stability_neuroticism": 0.7,
+                "ambition": 0.9,
+                "openness_rigidity": 0.6,
+                "trust_radius": 0.7,
+            },
+        },
+        material_weights={
+            "immediate": 0.7,
+            "social": 0.0,
+            "positional": 0.4,
+            "factional": 0.0,
+            "regime": 0.4,
+        },
+    ),
+    info=InfoConfig(
+        credence_direct=0.15,
+        credence_relay=0.05,
+        credence_smear=0.03,
+        credence_decay=0.001,
+    ),
+    player=PlayerConfig(
+        awe_decay=0.004,
+        psi_vision_interval=5,
+        visit_base_chance=0.12,
+    ),
+)
